@@ -1,0 +1,146 @@
+.container-fluid, .row {
+    height: 100%; 
+    overflow: hidden;
+}
+.bgImage{
+    width: 80%;
+    height: 100%;
+    overflow: hidden;
+}
+
+h1{
+    font-size: 2.7rem;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+    padding-right: 200px;
+}
+
+.logo-img{
+    height:100px;
+    width: 120px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+}
+
+button{
+    font-size: 1rem;
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    border-radius: 30px;
+    margin-top: 160px;
+    margin-right: 210px;
+    position: absolute;
+}
+
+
+@media (max-width: 1024px){
+    h1{
+        padding-right: 110px;
+    }
+    button{
+        margin-right: 50px;
+    }
+    .bgImage{
+        width: 90%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+}
+
+@media (max-width: 768px){
+    h1{
+        font-size: 1.8rem;
+        padding-right: 350px;
+    }
+
+    .logo-img{
+        height:90px;
+        width: 100px;
+        padding-right: 10px;
+        padding-bottom: 10px;
+    }
+
+    button{
+        margin-right: 288px;
+        margin-left: -30px
+    }
+
+    .bgImage{
+        visibility: hidden;
+    }
+
+}
+
+@media (max-width: 320px){
+    h1{
+        font-size: 1.5rem;
+    }
+
+    .logo-img{
+        height:70px;
+        width: 90px;
+        padding-right: 10px;
+        padding-bottom: 10px;
+        margin-left: 50px;
+    }
+
+    .bgImage{
+        visibility: hidden;
+    }
+
+}
+
+@media (max-width: 375px){
+    h1{
+        font-size: 1.5rem;
+        padding-right: 180px;
+    }
+
+    .logo-img{
+        height:70px;
+        width: 90px;
+        padding-right: 10px;
+        padding-bottom: 10px;
+    }
+
+    button{
+        margin-right: 60px;
+        margin-left: -90px
+        
+    }
+
+    .bgImage{
+        visibility: hidden;
+    }
+
+}
+
+@media (max-width: 425px){
+    h1{
+        font-size: 1.5rem;
+        padding-right: 220px;
+    }
+
+    .logo-img{
+        height:70px;
+        width: 90px;
+        padding-right: 10px;
+        padding-bottom: 10px;
+    }
+
+    button{
+        margin-right: 60px;
+        margin-left: -140px
+        
+    }
+
+    .bgImage{
+        visibility: hidden;
+    }
+
+}
+
+
