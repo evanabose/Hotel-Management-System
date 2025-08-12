@@ -1,0 +1,70 @@
+<div class="login-box container col-5">
+    <h2>{{title}}</h2>
+    <form [formGroup]="addGuest" (ngSubmit)="onSubmit()">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-floating mb-3">
+                    <input type="text" id="name" class="form-control" formControlName="name" placeholder="name"
+                    [class.is-invalid]="addGuest.get('name')?.touched && addGuest.get('name')?.invalid">
+                    <label for="name">Name</label>
+                    <div *ngIf="addGuest.get('name')?.errors && addGuest.get('name')?.touched">
+                        <small class="text-danger" *ngIf="addGuest.get('name')?.errors?.['required']">Name is required.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-floating mb-3">
+                    <input type="email" id="email" class="form-control" formControlName="email" placeholder="email"
+                    [class.is-invalid]="addGuest.get('email')?.touched && addGuest.get('email')?.invalid">
+                    <label for="email">Email</label>
+                    <div *ngIf="addGuest.get('email')?.errors && addGuest.get('email')?.touched">
+                        <small class="text-danger" *ngIf="addGuest.get('email')?.errors?.['required']">Email is required.</small>
+                        <small class="text-danger" *ngIf="addGuest.get('email')?.errors?.['email']">Please enter a valid email.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-floating mb-3">
+                    <input type="text" id="address" class="form-control" formControlName="address" placeholder="address"
+                    [class.is-invalid]="addGuest.get('address')?.touched && addGuest.get('address')?.invalid">
+                    <label for="address">Address</label>
+                    <div *ngIf="addGuest.get('address')?.errors && addGuest.get('address')?.touched">
+                        <small class="text-danger" *ngIf="addGuest.get('address')?.errors?.['required']">Address is required.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-floating mb-3">
+                    <input type="text" id="phoneNo" class="form-control" formControlName="phoneNo" placeholder="phoneNo"
+                    [class.is-invalid]="addGuest.get('phoneNo')?.touched && addGuest.get('phoneNo')?.invalid">
+                    <label for="phoneNo">Phone Number</label>
+                    <div *ngIf="addGuest.get('phoneNo')?.errors && addGuest.get('phoneNo')?.touched">
+                        <small class="text-danger" *ngIf="addGuest.get('phoneNo')?.errors?.['required']">Phone number is required.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-floating mb-3">
+                    <input type="text" id="additionalGuests" class="form-control" formControlName="additionalGuests" placeholder="additionalGuests"
+                    [class.is-invalid]="addGuest.get('additionalGuests')?.touched && addGuest.get('additionalGuests')?.invalid">
+                    <label for="additionalGuests">Additional Guests</label>
+                    <div *ngIf="addGuest.get('additionalGuests')?.errors && addGuest.get('additionalGuests')?.touched">
+                        <small class="text-danger" *ngIf="addGuest.get('additionalGuests')?.errors?.['required']">Number of additional guests is required.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+        <button type="submit" class="btn btn-outline-dark"
+            style="border-radius: 15px; font-family: 'Poppins', sans-serif;">{{buttonText}}</button>
+    </form>
+</div>
+

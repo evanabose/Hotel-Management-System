@@ -1,0 +1,49 @@
+<div class="row">
+    <div class="col">
+      <h1>Bookings</h1>
+    </div>
+    <div class="col" *ngIf="userRole !== 'Manager'">
+      <button routerLink="/secure/bookings/add-booking" class="btn btn-outline-dark">ADD BOOKING</button>
+    </div>
+  </div>
+  
+  <div class="row table-row">
+      <div class="col">
+          <table class="table table-bordered table-hover" style="margin: 10px">
+              <thead>
+                <tr>
+                  <th scope="col">S.NO.</th>
+                  <th scope="col">In Details</th>
+                  <th scope="col">Out Details</th>
+                  <th scope="col">Room Number</th>
+                  <th scope="col">Guest</th>
+                  <th scope="col">
+                    <div class="dropdown">
+                      <span class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Status</span>
+                      <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" (click)="filterByStatus('')">All Bookings</a></li>
+                        <li><a class="dropdown-item" (click)="filterByStatus(3)">Confirmed</a></li>
+                        <li><a class="dropdown-item" (click)="filterByStatus(4)">Cancelled</a></li>
+                        <li><a class="dropdown-item" (click)="filterByStatus(5)">Checked Out</a></li>
+                      </ul>
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody *ngIf="bookings && bookings.length > 0; else noRecords">
+                <tr *ngFor="let booking of bookings" (click)="onClick(booking.id)">
+                  <th scope="row">{{booking.id}}</th>
+                  <td>{{booking.inDetails | date: 'medium'}}</td>
+                  <td>{{booking.outDetails | date: 'medium'}}</td>
+                  <td>{{booking.roomId}}</td>
+                  <td>{{booking.guestName}}</td>
+                  <td [ngClass]="getStatusColor(booking.statusId)">{{booking.statusId === 3 ? 'Confirmed' : (booking.statusId === 4 ? 'Cancelled' : 'Checked Out')}}</td>
+                </tr>
+              </tbody>
+          </table>
+          <ng-template #noRecords>
+            <p>No records found.</p>
+        </ng-template>
+      </div>
+  </div>
+  

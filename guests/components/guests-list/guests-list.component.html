@@ -1,0 +1,43 @@
+<div class="row">
+    <div class="col">
+      <h1>Guests</h1>
+    </div>
+    <div class="col">
+      <input type="text" class="searchbar form-control rounded-5" placeholder="Search by Guest Name" [(ngModel)]="searchTitle" (input)="onSearch()">
+    </div>
+    <div class="col">
+      <button *ngIf= "userRole !== 'Manager'" routerLink="/secure/guests/add-guest" class="btn btn-outline-dark">ADD GUEST</button>
+    </div>
+</div>
+  
+  <div class="row table-row">
+      <div class="col">
+          <table class="table table-bordered table-hover" style="margin: 10px">
+              <thead>
+                <tr>
+                  <th scope="col">S.NO.</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Address</th>
+                  <th scope="col">Phone Number</th>
+                  <th scope="col">Additional Guests</th>
+                </tr>
+              </thead>
+              <tbody *ngIf="filteredGuests && filteredGuests.length > 0; else noRecords">
+                <tr *ngFor="let guest of filteredGuests" (click)="onClick(guest.id)">
+                  <th scope="row">{{guest.id}}</th>
+                  <td>{{guest.name}}</td>
+                  <td>{{guest.email}}</td>
+                  <td>{{guest.address}}</td>
+                  <td>{{guest.phoneNo}}</td>
+                  <td>{{guest.additionalGuests}}</td>
+                </tr>
+              </tbody>
+          </table>
+          <ng-template #noRecords>
+            <p>No records found.</p>
+        </ng-template>
+      </div>
+  </div>
+  
+

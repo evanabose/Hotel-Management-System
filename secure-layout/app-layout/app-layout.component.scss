@@ -1,0 +1,77 @@
+// .sidenav-container {
+//     height: 100%;
+// }
+
+// .sidenav {
+//     width: 200px;
+// }
+
+// .sidenav .mat-toolbar {
+//     background: inherit;
+// }
+
+// .mat-toolbar.mat-primary {
+//     position: sticky;
+//     top: 0;
+//     z-index: 1;
+// }
+
+// .example-spacer {
+//     flex: 1 1 auto;
+// }
+
+// .breadcrumb-container {
+//     margin: 20px;
+// }
+
+a{
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: x-large;
+    color: black;
+}
+
+.submenu{
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-size: medium;
+}
+
+.navbar {
+    background-color:  #e0fef2;
+    box-shadow: none;
+}
+
+span{
+    font-family: "Poppins", sans-serif;
+    color: black;
+    font-size: medium;
+    font-weight: 400;
+}
+
+.sidebar{
+    background-color: #e0fef2;
+    position: fixed;
+    overflow-y: auto;
+    width: 200px;
+}
+
+i{
+    color: black;
+}
+
+@media (max-width: 425px){
+    .sidebar{
+        width: 80px;
+    }
+}
+
+@media (max-width: 375px){
+    .sidebar{
+        width: 70px;
+    }
+
+    .navbar{
+        height: 60px;
+    }
+}

@@ -1,0 +1,51 @@
+<div class="row">
+    <div class="col">
+      <h1>Employees</h1>
+    </div>
+    <div class="col">
+      <input type="text" class="searchbar form-control rounded-5" placeholder="Search by Employee Name" [(ngModel)]="searchTitle" (input)="onSearch()">
+    </div>
+    <div class="col" *ngIf="userRole !== 'Manager'">
+      <button routerLink="/secure/employees/add-employee" class="btn btn-outline-dark">ADD EMPLOYEE</button>
+    </div>
+</div>
+  
+  <div class="row table-row">
+      <div class="col">
+          <table class="table table-bordered table-hover" style="margin: 10px">
+              <thead>
+                <tr>
+                  <th scope="col">S.NO.</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Phone Number</th>
+                  <th scope="col">
+                    <div class="dropdown">
+                      <span class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Role</span>
+                      <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" (click)="filterByRole('')">All Roles</a></li>
+                        <li><a class="dropdown-item" (click)="filterByRole(1)">Front-Desk Clerk</a></li>
+                        <li><a class="dropdown-item" (click)="filterByRole(2)">Manager</a></li>
+                        <li><a class="dropdown-item" (click)="filterByRole(3)">Admin</a></li>
+                      </ul>
+                    </div>
+                  </th>
+                  <th scope="col" hidden>ImageUrl</th>
+                </tr>
+              </thead>
+              <tbody *ngIf="filteredEmployees && filteredEmployees.length > 0; else noRecords">
+                <tr *ngFor="let employee of filteredEmployees" (click)="onClick(employee.id)">
+                  <th scope="row">{{employee.id}}</th>
+                  <td>{{employee.name}}</td>
+                  <td>{{employee.email}}</td>
+                  <td>{{employee.phoneNo}}</td>
+                  <td>{{employee.roleId === 1 ? 'Front-Desk Clerk' : employee.roleId === 2 ? 'Manager' : employee.roleId === 3 ? 'Admin' : 'Unknown'}}</td>
+                  <td hidden>{{employee.imageUrl}}</td>
+                </tr>
+              </tbody>
+          </table>
+          <ng-template #noRecords>
+            <p>No records found.</p>
+        </ng-template>
+      </div>
+  </div>

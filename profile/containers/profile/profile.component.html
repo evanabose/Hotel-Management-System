@@ -1,0 +1,15 @@
+<div class="card text-center col-sm-8">
+    <div class="card-header" style="font-size: large; font-weight: 400;">
+      Profile
+    </div>
+    <div class="card-body" *ngFor="let user of user">
+      <h5 class="card-title">Name: {{user.name}}</h5>
+      <p class="card-text">Email: {{user.email}}</p>
+      <p class="card-text">Phone Number: {{user.phoneNo}}</p>
+      <p class="card-text">Role: {{userRole}}</p>
+      <img src="{{user.imageUrl}}" height="200px" width="200px">
+      <br>
+      <button class="btn btn-outline-secondary" 
+      [routerLink]="['/update-password']">CHANGE PASSWORD</button>
+    </div>
+</div>

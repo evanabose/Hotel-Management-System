@@ -1,0 +1,118 @@
+table{
+    font-family: "Poppins",sans-serif;
+}
+
+h1{
+    margin-top: 90px; 
+    font-family: "Poppins", sans-serif; 
+    font-weight: 600;
+    font-size: 2rem;
+}
+
+button{
+    margin-top: 90px; 
+    font-family: "Poppins", sans-serif; 
+    margin-left: 150px;
+}
+
+input{
+    font-family: "Poppins", sans-serif;
+    font-size: small;
+}
+
+.searchbar{
+    margin-top: 90px;
+    margin-left: 80px;
+    width: 205px;
+}
+
+@media (max-width: 1024px){
+    h1{
+        margin-left: 50px;
+    }
+
+    .table-row{
+        margin-left: 30px;
+    }
+
+    button{
+        margin-left: 80px;
+    }
+    
+    .searchbar{
+        margin-left: 50px;
+    }
+}
+
+@media (max-width: 768px){
+    h1{
+        margin-left: 100px;
+        font-size: 1.8rem;
+    }
+
+    .table-row{
+        margin-left: 80px;
+    }
+
+    button{
+        margin-left: 260px;
+        margin-top: -5px;
+    }
+
+    .searchbar{
+        margin-left: 60px;
+        width:190px;
+    }
+
+    input{
+        font-size: smaller;
+    }
+}
+
+@media (max-width: 425px){
+    h1{
+        margin-left: 40px;
+        font-size: 1.6rem;
+    }
+
+    .table-row{
+        margin-left: 0px;
+        margin-top: 0px;
+    }
+
+    .searchbar{
+        margin-top: -45px;
+        margin-left: 190px;
+        width: 160px;
+    }
+
+    button{
+        margin-top: -10px;
+        margin-left: 120px;
+    }
+
+    input{
+        font-size: x-small;
+    }
+}
+
+@media (max-width: 375px){
+    h1{
+        margin-left: 30px;
+        font-size: 1.4rem;
+    }
+
+    .table-row{
+        overflow-x: auto;
+        max-width: 100%;
+    }
+
+    button{
+        margin-top: 0px;
+        margin-left: 100px;
+    }
+
+    .searchbar{
+        margin-left: 160px
+    }
+}

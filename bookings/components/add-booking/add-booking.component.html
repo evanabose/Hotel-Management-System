@@ -1,0 +1,75 @@
+<div class="login-box container col-5">
+    <h2>{{title}}</h2>
+    <form [formGroup]="addBooking" (ngSubmit)="onSubmit()">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-floating mb-3">
+                    <input type="number" id="roomId" class="form-control" formControlName="roomId" placeholder="roomId"
+                    [class.is-invalid]="addBooking.get('roomId')?.touched && addBooking.get('roomId')?.invalid">
+                    <label for="roomId">Room Number</label>
+                    <div *ngIf="addBooking.get('roomId')?.errors && addBooking.get('roomId')?.touched">
+                        <small class="text-danger" *ngIf="addBooking.get('roomId')?.errors?.['required']">Room number is required.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-floating mb-3">
+                    <input type="number" id="guestId" class="form-control" formControlName="guestId" placeholder="guestId"
+                    [class.is-invalid]="addBooking.get('guestId')?.touched && addBooking.get('guestId')?.invalid">
+                    <label for="guestId">Guest Id</label>
+                    <div *ngIf="addBooking.get('guestId')?.errors && addBooking.get('guestId')?.touched">
+                        <small class="text-danger" *ngIf="addBooking.get('guestId')?.errors?.['required']">Guest id is required.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-floating mb-3">
+                    <input type="datetime-local" id="inDetails" class="form-control" formControlName="inDetails" placeholder="inDetails"
+                    [class.is-invalid]="addBooking.get('inDetails')?.touched && addBooking.get('inDetails')?.invalid">
+                    <label for="inDetails">In Details</label>
+                    <div *ngIf="addBooking.get('inDetails')?.errors && addBooking.get('inDetails')?.touched">
+                        <small class="text-danger" *ngIf="addBooking.get('inDetails')?.errors?.['required']">In details is required.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-floating mb-3">
+                    <input type="datetime-local" id="outDetails" class="form-control" formControlName="outDetails" placeholder="outDetails"
+                    [class.is-invalid]="addBooking.get('outDetails')?.touched && addBooking.get('outDetails')?.invalid">
+                    <label for="outDetails">Out Details</label>
+                    <div *ngIf="addBooking.get('outDetails')?.errors && addBooking.get('outDetails')?.touched">
+                        <small class="text-danger" *ngIf="addBooking.get('outDetails')?.errors?.['required']">Out details is required.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-floating mb-3">
+                    <select class="form-select" name="statusId" id="statusId" formControlName="statusId"
+                    [class.is-invalid]="addBooking.get('statusId')?.touched && addBooking.get('statusId')?.invalid"
+                    [ngClass]="{ 'disabled': disabled }"
+                    [disabled]="disabled">
+                        <option value="" disabled selected>Select status</option>
+                        <option value="3">Confirmed</option>
+                        <option value="4">Cancelled</option>
+                        <option value="5">Check Out</option>
+                    </select>
+                    <label for="statusId">Status</label>
+                    <div *ngIf="addBooking.get('statusId')?.errors && addBooking.get('statusId')?.touched">
+                        <small class="text-danger" *ngIf="addBooking.get('statusId')?.errors?.['required']">Status is required.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+        <button type="submit" class="btn btn-outline-dark"
+            style="border-radius: 15px; font-family: 'Poppins', sans-serif;">{{buttonText}}</button>
+    </form>
+</div>

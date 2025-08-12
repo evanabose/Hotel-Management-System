@@ -1,0 +1,66 @@
+<div class="login-box container col-5">
+    <h2>{{title}}</h2>
+    <form [formGroup]="addRoom" (ngSubmit)="onSubmit()">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-floating mb-3">
+                    <input type="number" id="floorNo" class="form-control" formControlName="floorNo" placeholder="floorNo"
+                    [class.is-invalid]="addRoom.get('floorNo')?.touched && addRoom.get('floorNo')?.invalid">
+                    <label for="floorNo">Floor Number</label>
+                    <div *ngIf="addRoom.get('floorNo')?.errors && addRoom.get('floorNo')?.touched">
+                        <small class="text-danger" *ngIf="addRoom.get('floorNo')?.errors?.['required']">Floor number is required.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-floating mb-3">
+                    <select class="form-select" name="type" id="type" formControlName="type"
+                    [class.is-invalid]="addRoom.get('type')?.touched && addRoom.get('type')?.invalid">
+                        <option value="" disabled selected>Select type</option>
+                        <option value="Standard">Standard</option>
+                        <option value="Suite">Suite</option>
+                        <option value="Deluxe">Deluxe</option>
+                        <option value="Family">Family</option>
+                    </select>
+                    <label for="type">Type</label>
+                    <div *ngIf="addRoom.get('type')?.errors && addRoom.get('type')?.touched">
+                        <small class="text-danger" *ngIf="addRoom.get('type')?.errors?.['required']">Type is required.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-floating mb-3">
+                    <input type="number" id="price" class="form-control" formControlName="price" placeholder="price"
+                    [class.is-invalid]="addRoom.get('price')?.touched && addRoom.get('price')?.invalid">
+                    <label for="price">Price</label>
+                    <div *ngIf="addRoom.get('price')?.errors && addRoom.get('price')?.touched">
+                        <small class="text-danger" *ngIf="addRoom.get('price')?.errors?.['required']">Price is required.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-floating mb-3">
+                    <select class="form-select" name="statusId" id="statusId" formControlName="statusId"
+                    [class.is-invalid]="addRoom.get('statusId')?.touched && addRoom.get('statusId')?.invalid">
+                        <option value="" disabled selected>Select status</option>
+                        <option value="1">Available</option>
+                        <option value="2">Booked</option>
+                    </select>
+                    <label for="statusId">Status</label>
+                    <div *ngIf="addRoom.get('statusId')?.errors && addRoom.get('statusId')?.touched">
+                        <small class="text-danger" *ngIf="addRoom.get('statusId')?.errors?.['required']">Status is required.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+        <button type="submit" class="btn btn-outline-dark"
+            style="border-radius: 15px; font-family: 'Poppins', sans-serif;">{{buttonText}}</button>
+    </form>
+</div>

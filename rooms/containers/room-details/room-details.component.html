@@ -1,0 +1,31 @@
+<div class="card text-center col-sm-8" *ngFor="let room of room">
+    <div class="card-header" style="font-size: large; font-weight: 400;">
+      Room Number: {{roomNumber}}
+    </div>
+    <div class="card-body">
+      <h5 class="card-title">Room Type: {{room.type}}</h5>
+      <p class="card-text">Price: {{room.price}}</p>
+      <p class="card-text">Floor Number: {{room.floorNo}}</p>
+      <p class="card-text">Status: {{room.statusId === 1 ? 'Available' : 'Booked'}}</p>
+      <button [routerLink]="'/secure/rooms/update-room/' + room.id" class="btn btn-outline-secondary" style="margin-right: 10px;">UPDATE</button>
+      <button *ngIf="userRole !== 'Manager' && userRole !== 'Clerk'" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#exampleModal" (click)="onStartDelete(room.id)">DELETE</button>
+    </div>
+
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Delete Room</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Are you sure you want to delete this room?
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-danger" (click)="onDeleteRoom()" data-bs-dismiss="modal">DELETE</button>
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">CLOSE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+.login-box{
+    background-color:#e0fef2;
+    border-radius: 25px;
+    align-items: center;
+    text-align: center;
+    margin-top: 100px;
+    padding-bottom: 30px;
+}
+
+h2{
+    font-family: "Poppins", sans-serif;
+    font-size: x-large;
+    font-weight: 600;
+    padding-top: 20px;
+}
+
+label{
+    font-family: "Poppins", sans-serif;
+    font-size: small;
+    font-weight: 400;
+}
+
+@media (max-width: 1024px){
+    .login-box{
+        margin-top: 140px;
+        margin-left: 270px;
+    }
+}
+
+@media (max-width: 768px){
+    .login-box{
+        margin-top: 140px;
+        margin-left: 200px;
+        padding-left: 20px;
+        padding-right: 20px;
+        padding-bottom: 30px;
+        min-width: 40vw;
+    }
+}
+
+@media (max-width: 425px){
+    .login-box{
+        margin-top: 140px;
+        margin-left: 50px;
+        padding-left: 20px;
+        padding-right: 20px;
+        padding-bottom: 20px;
+        min-width: 60vw;
+    }
+}

@@ -1,0 +1,54 @@
+<div class="card text-center col-sm-8">
+    <div class="card-header" style="font-size: large; font-weight: 400;">
+      Guest Id: {{id}}
+    </div>
+    <div class="card-body" *ngFor="let guest of guest">
+      <h5 class="card-title">Name: {{guest.name}}</h5>
+      <p class="card-text">Email: {{guest.email}}</p>
+      <p class="card-text">Address: {{guest.address}}</p>
+      <p class="card-text">Phone Number: {{guest.phoneNo}}</p>
+      <p class="card-text">Additional Guests: {{guest.additionalGuests}}</p>
+      <button *ngIf="userRole !== 'Manager'" [routerLink]="'/secure/guests/update-guest/' + guest.id" class="btn btn-outline-secondary" style="margin-right: 10px;">UPDATE</button>
+      <button *ngIf="userRole !== 'Manager'" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#exampleModal" (click)="onStartDelete(guest.id)" style="margin-right: 10px;">DELETE</button>
+      <button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#exampleModal1" (click)="onViewDetails(guest.id)">VIEW BOOKING DETAILS</button>
+    </div>
+
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Delete Guest</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Are you sure you want to delete this guest?
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-danger" (click)="onDeleteGuest()" data-bs-dismiss="modal">DELETE</button>
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">CLOSE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel1">Booking Details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <span>Number of Rooms booked: {{noOfRooms}}</span>
+            <br>
+            <span>Total amount: {{amount}}</span>
+            <br>
+            <span>Room Numbers: {{roomNumbers}}</span>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">CLOSE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>

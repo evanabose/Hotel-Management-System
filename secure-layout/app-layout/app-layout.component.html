@@ -1,0 +1,113 @@
+<!-- <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav #drawer class="sidenav" fixedInViewport [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+        [mode]="(isHandset$ | async) ? 'over' : 'side'" [opened]="(isHandset$ | async) === false">
+        <mat-toolbar>Menu</mat-toolbar>
+        <mat-nav-list>
+            <a mat-list-item [routerLink]="item.url" *ngFor="let item of navigationItems">{{item.text}}</a>
+        </mat-nav-list>
+    </mat-sidenav>
+    <mat-sidenav-content>
+        <mat-toolbar color="primary">
+            <button type="button" aria-label="Toggle sidenav" mat-icon-button (click)="drawer.toggle()"
+                *ngIf="isHandset$ | async">
+                <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
+            </button>
+            <button type="button" aria-label="Full Screen" mat-icon-button>
+                <mat-icon aria-label="Full Screen" class="icon" nggtFullScreen>fullscreen</mat-icon>
+            </button>
+            <span class="example-spacer"></span>
+            <span>
+                <span>ng-generic-template</span>
+            </span>
+            <span class="example-spacer"></span>
+            <div>
+                <button mat-button>
+                    <mat-icon matBadge="5" matBadgeColor="warn">home</mat-icon>
+                </button>
+                <button mat-button [matMenuTriggerFor]="userMenu">
+                    <mat-icon class="icon">account_circle</mat-icon>
+                </button>
+                <mat-menu #userMenu="matMenu">
+                    <button mat-menu-item (click)="gotoProfile()">Profile</button>
+                    <button mat-menu-item (click)="logout()">Logout</button>
+                </mat-menu>
+            </div>
+        </mat-toolbar>
+        <ng-content></ng-content>
+    </mat-sidenav-content>
+</mat-sidenav-container> -->
+
+<nav class="navbar navbar-light fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <img src="../../../assets/images/logo2.png" alt="" width="42" height="36"
+                class="d-inline-block align-text-top">
+            Beverly Hills
+        </a>
+    </div>
+</nav>
+
+
+<div class="row" style="margin-right: 0px; overflow-x: hidden;">
+    <div class="col-2">
+        <div class="container-fluid">
+            <div class="row flex-nowrap">
+                <div class="sidebar">
+                    <div class="div d-flex flex-column align-items-center align-items-sm-start px-3 pt-2 text-black" style="min-height: 100vh;">
+                        <a href="/" class="d-flex align-items-center pb-3 mb-md-0 me-md-auto text-black text-decoration-none"></a>
+                        <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start mt-5">
+                            <li class="nav-item">
+                                <a href="/secure/dashboard" class="nav-link align-middle px-0">
+                                    <i class="fs-5 bi bi-bar-chart-line"></i>
+                                    <span class="ms-1 d-none d-sm-inline">Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/secure/bookings" class="nav-link align-middle px-0">
+                                    <i class="fs-5 bi bi-clipboard-check"></i>
+                                    <span class="ms-1 d-none d-sm-inline">Bookings</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/secure/guests" class="nav-link align-middle px-0">
+                                    <i class="fs-5 bi bi-people"></i>
+                                    <span class="ms-1 d-none d-sm-inline">Guests</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/secure/rooms" class="nav-link align-middle px-0">
+                                    <i class="fs-5 bi bi-house-check"></i>
+                                    <span class="ms-1 d-none d-sm-inline">Rooms</span>
+                                </a>
+                            </li>
+                            <li class="nav-item" *ngIf="userRole !== 'Clerk'">
+                                <a href="/secure/employees" class="nav-link align-middle px-0">
+                                    <i class="fs-5 bi bi-person"></i>
+                                    <span class="ms-1 d-none d-sm-inline">Employees</span>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="dropdown pb-4" style="min-height: 10vh; padding-top: 10px;">
+                            <a class="d-flex align-items-center dropdown-toggle text-decoration-none" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                                <img src="{{userImage}}" height="30px" width="30px" class="rounded-circle ">
+                                <span class="d-none d-sm-inline mx-2">{{userName}}</span>
+                            </a>
+                            <span class="badge rounded-pill text-bg-secondary" style="font-size: xx-small; margin-left: 37px">{{userRole}}</span>
+                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                                <li><a class="dropdown-item submenu" [routerLink]="['/secure/profile']">Profile</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item submenu" (click)="logout()">Sign out</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-9">
+        <ng-content></ng-content>
+    </div>
+</div>

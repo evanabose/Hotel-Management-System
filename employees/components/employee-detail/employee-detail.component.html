@@ -1,0 +1,39 @@
+<div class="card text-center col-sm-8">
+    <div class="card-header" style="font-size: large; font-weight: 400;">
+      Employee Id: {{id}}
+    </div>
+    <div class="card-body" *ngFor="let employee of employee">
+      <h5 class="card-title">Name: {{employee.name}}</h5>
+      <p class="card-text">Email: {{employee.email}}</p>
+      <p class="card-text">Phone Number: {{employee.phoneNo}}</p>
+      <p class="card-text">Role: {{employee.roleId === 1 ? 'Front-Desk Clerk' : employee.roleId === 2 ? 'Manager' : employee.roleId === 3 ? 'Admin' : 'Unknown'}}</p>
+      <p class="card-text" hidden>Image Url: {{employee.imageUrl}}</p>
+      <button [routerLink]="'/secure/employees/update-employee/' + employee.id" 
+      class="btn btn-outline-secondary" 
+      style="margin-right: 10px;">UPDATE</button>
+      <button *ngIf="userRole !== 'Manager'" 
+      class="btn btn-outline-danger" 
+      data-bs-toggle="modal" 
+      data-bs-target="#exampleModal" 
+      (click)="onStartDelete(employee.id)">DELETE</button>
+    </div>
+
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Delete Guest</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Are you sure you want to delete this guest?
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-danger" (click)="onDeleteGuest()" data-bs-dismiss="modal">DELETE</button>
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">CLOSE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+

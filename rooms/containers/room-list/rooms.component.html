@@ -1,0 +1,56 @@
+<div class="row">
+  <div class="col">
+    <h1>Rooms</h1>
+  </div>
+  <div class="col" *ngIf="userRole !== 'Manager' && userRole !== 'Clerk'">
+    <button routerLink="/secure/rooms/add-room" class="btn btn-outline-dark">ADD ROOM</button>
+  </div>
+</div>
+
+<div class="row table-row">
+    <div class="col">
+        <table class="table table-bordered table-hover" style="margin: 10px">
+            <thead>
+              <tr>
+                <th scope="col">S.NO.</th>
+                <th scope="col">Floor No.</th>
+                <th scope="col">
+                  <div class="dropdown">
+                    <span class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Type</span>
+                    <ul class="dropdown-menu">
+                      <li><a class="dropdown-item" (click)="filterByType('')">All Rooms</a></li>
+                      <li><a class="dropdown-item" (click)="filterByType('Standard')">Standard</a></li>
+                      <li><a class="dropdown-item" (click)="filterByType('Suite')">Suite</a></li>
+                      <li><a class="dropdown-item" (click)="filterByType('Deluxe')">Deluxe</a></li>
+                      <li><a class="dropdown-item" (click)="filterByType('Family')">Family</a></li>
+                    </ul>
+                  </div>
+                </th>
+                <th scope="col">Price</th>
+                <th scope="col">
+                  <div class="dropdown">
+                    <span class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Status</span>
+                    <ul class="dropdown-menu">
+                      <li><a class="dropdown-item" (click)="filterByStatus('')">All Rooms</a></li>
+                      <li><a class="dropdown-item" (click)="filterByStatus(1)">Available</a></li>
+                      <li><a class="dropdown-item" (click)="filterByStatus(2)">Booked</a></li>
+                    </ul>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody *ngIf="filteredRooms && filteredRooms.length > 0; else noRecords">
+              <tr *ngFor="let room of filteredRooms" (click)="onClick(room.id)">
+                <th scope="row">{{room.id}}</th>
+                <td>{{room.floorNo}}</td>
+                <td>{{room.type}}</td>
+                <td>{{room.price}}</td>
+                <td [ngClass]="getStatusColor(room.statusId)">{{room.statusId === 1 ? 'Available' : 'Booked'}}</td>
+              </tr>
+            </tbody>
+        </table>
+        <ng-template #noRecords>
+          <p>No records found.</p>
+      </ng-template>
+    </div>
+</div>

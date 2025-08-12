@@ -1,0 +1,74 @@
+<div class="card text-center col-sm-8">
+    <div class="card-header" style="font-size: large; font-weight: 400;">
+      Booking Number: {{id}}
+    </div>
+    <div class="card-body" *ngFor="let booking of booking">
+      <h5 class="card-title">Guest: {{booking.guestName}}</h5>
+      <p class="card-text">Room Number: {{booking.roomId}} </p>
+      <p class="card-text">In Details: {{booking.inDetails | date:'medium'}} </p>
+      <p class="card-text">Out Details: {{booking.outDetails | date:'medium'}}</p>
+      <button *ngIf="userRole !== 'Manager' && booking.statusId !== 4 && booking.statusId !== 5" 
+      [routerLink]="'/secure/bookings/update-booking/' + booking.id" 
+      class="btn btn-outline-secondary" 
+      style="margin-right: 10px;">UPDATE</button> 
+      <button *ngIf="userRole !== 'Manager' && booking.statusId !== 4 && booking.statusId !== 5" 
+      class="btn btn-outline-danger" 
+      data-bs-toggle="modal" 
+      data-bs-target="#exampleModal" 
+      (click)="onStart(booking.id)"
+      style="margin-right: 10px;">CANCEL</button>
+      <button *ngIf="userRole !== 'Manager' && booking.statusId !== 4 && booking.statusId !== 5" 
+      class="btn btn-outline-success" 
+      data-bs-toggle="modal" 
+      data-bs-target="#exampleModal1"
+      (click)="onCheckOut(booking.id)" 
+      >CHECK OUT</button>
+    </div>
+
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Cancel Booking</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Are you sure you want to cancel this booking?
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-danger" (click)="onCancelBooking()"
+              data-bs-dismiss="modal">CANCEL</button>
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">CLOSE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Check Out Room</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" *ngFor="let booking of booking">
+            <span>Guest: {{booking.guestName}}</span>
+            <br>
+            <span>Room Number: {{booking.roomId}}</span>
+            <br>
+            <span>Room Type: {{roomType}}</span>
+            <br>
+            <span>Number of days stayed: {{noOfDays}}</span>
+            <br>
+            <span>Amount: {{amount}}</span>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-danger" (click)="onCheckOutBooking()"
+              data-bs-dismiss="modal">CHECK OUT</button>
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">CLOSE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
